@@ -1,0 +1,60 @@
+plugins {
+    id 'fabric-loom'
+}
+
+sourceSets {
+    main {
+        java {
+            srcDirs 'src/main/java'
+        }
+        resources {
+            srcDirs 'src/main/resources', '../main'
+        }
+    }
+}
+
+def version_suffix = '1.21.10-1.21.11'
+
+dependencies {
+    minecraft "com.mojang:minecraft:1.21.11"
+    mappings "net.fabricmc:yarn:1.21.11+build.4:v2"
+    modImplementation "net.fabricmc:fabric-loader:0.18.4"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:0.141.3+1.21.11"
+}
+
+processResources {
+    inputs.property 'version', project.version
+    inputs.property 'loader_version', '0.18.4'
+    inputs.property 'minecraft_version_range', '>=1.21.10 <=1.21.11'
+    filteringCharset 'UTF-8'
+
+    filesMatching('fabric.mod.json') {
+        expand 'version': project.version,
+                'loader_version': '0.18.4',
+                'minecraft_version_range': '>=1.21.10 <=1.21.11'
+    }
+
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release.set(21)
+}
+
+tasks.named('sourcesJar') {
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}
+
+remapJar {
+    archiveVersion = "${project.version}-mc${version_suffix}"
+    destinationDirectory = file("${project.rootDir}/build/libs")
+    from(configurations.runtimeClasspath) {
+        include 'com/sun/jna/**'
+        include 'org/slf4j/**'
+    }
+}
+
+remapSourcesJar {
+    archiveVersion = "${project.version}-mc${version_suffix}"
+    destinationDirectory = file("${project.rootDir}/build/libs")
+}

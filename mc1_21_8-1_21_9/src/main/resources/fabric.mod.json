@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "tb",
+  "version": "${version}",
+  "name": "TB",
+  "description": "This is a template mod.",
+  "authors": ["xryze"],
+  "contact": { "homepage": "https://github.com/xryze-utils" },
+  "license": "All-Rights-Reserved",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "utils.xryze.tb.Tb"
+    ],
+    "client": [
+        "utils.xryze.tb.client.TbClient"
+    ]
+  },
+  "mixins": [
+    "tb.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric": "*",
+    "minecraft": "${minecraft_version_range}"
+  }
+}

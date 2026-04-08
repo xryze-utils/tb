@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "package": "utils.xryze.tb.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "WorldRendererMixin"
+  ]
+}
